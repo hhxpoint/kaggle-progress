@@ -321,7 +321,8 @@ def render_chart(points, cfg, title, y_label, footer, beads=False, note=None):
     if note:
         out.append(text(x0 + 26, y1 - 30, note, 12, anchor="start", fill=GREY))
     lx, lw, lh = x1 - 235, 220, 38
-    ly = y0 + 16
+    frac_last = (data[-1][1] - y0) / max(y1 - y0, 1e-9)
+    ly = (y1 - lh - 16) if frac_last < 0.45 else (y0 + 16)
     box = [(lx, ly), (lx + lw, ly), (lx + lw, ly + lh), (lx, ly + lh), (lx, ly)]
     out.append(f'<path d="{path_of(wobble(box, amp=1.0, seed=19.0))}" fill="#ffffff" stroke="{INK}" stroke-width="1.2" stroke-linejoin="round" opacity="0.95"/>')
     out.append(f'<rect x="{lx + 17}" y="{ly + 14}" width="10" height="10" fill="{ORANGE}"/>')
